@@ -230,15 +230,15 @@ header{background:#fff;color:#17703a;border-bottom:4px solid #17703a}header .mut
   .home .cat span:not(.pic){display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere}
   .home .cat[data-a="cat:hot"]{font-size:clamp(17px,5vw,21px)}
   .note{font-size:10px;line-height:1.1}
-  #start{padding:12px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
-  #start .logo{width:clamp(150px,48vw,240px);max-height:52px;object-fit:contain}
-  #start strong,.start-copy strong{display:block;font-size:clamp(21px,7vw,30px);line-height:1.05}
-  .start-copy{width:100%;max-width:none;padding:0 8px}
-  .start-copy small{font-size:clamp(12px,3.5vw,16px);line-height:1.25;margin-top:6px}
+  #start{display:grid;grid-template-rows:52px auto minmax(0,1fr) auto;align-content:stretch;justify-items:center;justify-content:stretch;gap:8px;padding:58px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  #start .logo{grid-row:1;width:min(48vw,190px);height:48px;max-height:48px;object-fit:contain}
+  .start-copy{grid-row:2;width:100%;max-width:none;padding:0 4px}
+  #start strong,.start-copy strong{display:block;font-size:clamp(20px,5.5vw,25px);line-height:1.1;white-space:nowrap}
+  .start-copy small{font-size:clamp(13px,3.6vw,15px);line-height:1.2;margin-top:4px;white-space:nowrap}
   #start .lang-row{top:max(8px,env(safe-area-inset-top));right:8px;gap:5px}
   #start .lang-row [data-lang]{min-height:40px;padding:5px 8px;font-size:13px}
-  .flow{height:34%}
-  #start>span:last-of-type{font-size:clamp(15px,4.5vw,20px);padding:12px 20px}
+  .flow{grid-row:3;width:100%;height:100%;min-height:0;overflow:hidden}
+  #start>span:last-of-type{grid-row:4;font-size:clamp(15px,4.5vw,18px);padding:12px 20px;white-space:nowrap}
   .map{padding:3px 5px;font-size:9px}
 }
 @media (max-width:899px) and (max-height:700px){
@@ -253,9 +253,10 @@ header{background:#fff;color:#17703a;border-bottom:4px solid #17703a}header .mut
   .home .cat{font-size:14px}
   .home .cat[data-a="cat:hot"]{font-size:16px}
   .note{display:none}
-  #start strong,.start-copy strong{font-size:20px}
+  #start{grid-template-rows:42px auto minmax(0,1fr) auto;gap:5px;padding-top:50px}
+  #start .logo{height:40px;max-height:40px}
+  #start strong,.start-copy strong{font-size:19px}
   .start-copy small{font-size:12px}
-  .flow{height:31%}
   #start>span:last-of-type{font-size:15px;padding:9px 16px}
 }
 </style></head><body>
@@ -416,12 +417,12 @@ $('app').addEventListener('click',e=>{const b=e.target.closest('[data-a^="pay:"]
 modal(`<h2>Ödemeyi onaylayın</h2><p>${m}<br><b class="sum">${total()} ₺</b></p><button class="go" data-m="ok">Onayla ve öde</button><button data-m="no">Vazgeç</button>`,v=>{if(v==='ok'){acts.pay(m);render()}})},true);
 const start=document.createElement('button');start.id='start';
 const SHOW=['h3','k0','i0','y0','c0','h0','k9','h8'];let slide=0,idle=0,ask=0,cupWait=0;
-start.innerHTML=`<div class="lang-row"><span data-lang="tr" role="button" tabindex="0" aria-label="Türkçe">TR</span><span data-lang="en" role="button" tabindex="0" aria-label="English">EN</span><span data-lang="ar" role="button" tabindex="0" aria-label="العربية">ع</span></div><img class="logo" alt="File Market" src="${$('brand').querySelector('img').src}"><div class="start-copy"><strong data-welcome-title>Yolunuz uzun, molanız kısa olsun.</strong><small data-welcome-sub>7/24 sıcak yemek · kahve/çay/çorba paketleri · sıcak ve soğuk su<br>Tır parkları ve sınır geçişleri için</small></div><div class="flow">${SHOW.map((id,i)=>`<img alt="" src="${pic(id)}" style="animation-delay:${-i*2}s">`).join('')}</div><span data-welcome-cta>Sipariş için dokunun</span>`;
+start.innerHTML=`<div class="lang-row"><span data-lang="tr" role="button" tabindex="0" aria-label="Türkçe">TR</span><span data-lang="en" role="button" tabindex="0" aria-label="English">EN</span><span data-lang="ar" role="button" tabindex="0" aria-label="العربية">ع</span></div><img class="logo" alt="File Market" src="${$('brand').querySelector('img').src}"><div class="start-copy"><strong data-welcome-title>Yol üstü sıcak mola</strong><small data-welcome-sub>Yemek · Kahve/çay/çorba · Su</small></div><div class="flow">${SHOW.map((id,i)=>`<img alt="" src="${pic(id)}" style="animation-delay:${-i*2}s">`).join('')}</div><span data-welcome-cta>Sipariş için dokunun</span>`;
 document.querySelector('.screen').append(start);
 const welcomeText={
-tr:['Yolunuz uzun, molanız kısa olsun.','7/24 sıcak yemek · kahve/çay/çorba paketleri · sıcak ve soğuk su<br>Tır parkları ve sınır geçişleri için','Sipariş için dokunun'],
-en:['A good meal for the road ahead.','Hot meals · packaged coffee/tea/soup · hot and cold water, 24/7<br>For truck stops and border crossings','Tap to order'],
-ar:['وجبة طيبة لطريقك','وجبات ساخنة · قهوة وشاي وحساء معبأة · مياه ساخنة وباردة على مدار الساعة<br>لمواقف الشاحنات والمعابر الحدودية','اضغط للطلب']
+tr:['Yol üstü sıcak mola','Yemek · Kahve/çay/çorba · Su','Sipariş için dokunun'],
+en:['A hot meal on the road','Meals · Coffee/tea/soup · Water','Tap to order'],
+ar:['وجبة ساخنة على الطريق','وجبات · قهوة وشاي وحساء · مياه','اضغط للطلب']
 };
 const setWelcomeLanguage=lang=>{
 const code=lang.dataset.lang,[title,sub,cta]=welcomeText[code];$('start').querySelector('[data-welcome-title]').textContent=title;$('start').querySelector('[data-welcome-sub]').innerHTML=sub;$('start').querySelector('[data-welcome-cta]').textContent=cta;$('start').querySelector('.start-copy').dir=code==='ar'?'rtl':'ltr';
