@@ -224,10 +224,10 @@ button:focus-visible,[role="button"]:focus-visible{outline:4px solid #f6a81c;out
 .spec-grid .big{font-size:clamp(18px,1.5vw,26px);overflow-wrap:anywhere}
 .roadside{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;border-left:4px solid #f6a81c;background:var(--card);padding:7px 12px;border-radius:12px;margin:6px 0 10px;font-size:clamp(13px,1.1vw,17px)}
 .roadside b{color:var(--ok)}
-.start-copy{position:relative;z-index:4;text-align:center;width:max-content;max-width:min(760px,88%);padding:14px 24px;border:0;border-radius:28px;background:linear-gradient(135deg,#ffffff 0%,#f9fcfa 100%);color:#14532d;box-shadow:0 12px 28px #0b3d2426,0 2px 10px #ffffffcc}
+.start-copy{position:relative;z-index:4;text-align:center;width:max-content;max-width:min(760px,88%);padding:16px 28px;border:0;border-radius:36px;background:linear-gradient(135deg,#ffffff 0%,#fbfdfc 100%);color:#14532d;box-shadow:0 16px 36px #0b3d241a,0 4px 14px #ffffffb3}
 .start-copy small{display:block;font-size:clamp(15px,1.3vw,22px);margin-top:8px;color:#315b43}
-#start .lang-row{position:absolute;z-index:6;top:14px;right:14px;display:flex;gap:8px}
-#start .lang-row [data-lang]{display:inline-flex;min-height:44px;align-items:center;padding:6px 12px;border-radius:10px;background:#fff;color:#14532d;font-weight:700;cursor:pointer}
+#start .lang-row{position:relative;z-index:6;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:-4px}
+#start .lang-row [data-lang]{display:inline-flex;min-height:36px;align-items:center;padding:4px 10px;border:1px solid #dce7df;border-radius:999px;background:#ffffffcc;color:#315b43;font-size:13px;font-weight:700;cursor:pointer;box-shadow:none}
 @media (max-width:899px), (max-aspect-ratio:1/1){
   body{overflow:hidden}
   .screen{overflow:hidden}
@@ -244,13 +244,13 @@ button:focus-visible,[role="button"]:focus-visible{outline:4px solid #f6a81c;out
   .home .cat span:not(.pic){display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere}
   .home .cat[data-a="cat:hot"]{font-size:clamp(17px,5vw,21px)}
   .note{font-size:10px;line-height:1.1}
-  #start{display:grid;grid-template-rows:52px auto minmax(0,1fr) auto;align-content:stretch;justify-items:center;justify-content:stretch;gap:8px;padding:58px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  #start{display:grid;grid-template-rows:52px auto minmax(0,1fr) auto 34px;align-content:stretch;justify-items:center;justify-content:stretch;gap:6px;padding:58px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
   #start .logo{grid-row:1;width:min(48vw,190px);height:48px;max-height:48px;object-fit:contain}
-  .start-copy{grid-row:2;width:100%;max-width:none;padding:10px 12px;border-radius:24px}
+  .start-copy{grid-row:2;width:100%;max-width:none;padding:10px 12px;border-radius:30px}
   #start strong,.start-copy strong{display:block;font-size:clamp(20px,5.5vw,25px);line-height:1.1;white-space:nowrap}
   .start-copy small{font-size:clamp(13px,3.6vw,15px);line-height:1.2;margin-top:4px;white-space:nowrap;color:#315b43}
-  #start .lang-row{top:max(8px,env(safe-area-inset-top));right:8px;gap:5px}
-  #start .lang-row [data-lang]{min-height:40px;padding:5px 8px;font-size:13px}
+  #start .lang-row{grid-row:5;gap:5px;margin:0}
+  #start .lang-row [data-lang]{min-height:34px;padding:4px 9px;font-size:12px}
   .flow{grid-row:3;width:100%;height:100%;min-height:0;overflow:hidden}
   .flow img{left:17%;top:11%;width:66%;height:78%}
   #start>span:last-of-type{grid-row:4;font-size:clamp(15px,4.5vw,18px);padding:12px 20px;white-space:nowrap}
@@ -268,7 +268,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:4px solid #f6a81c;out
   .home .cat{font-size:14px}
   .home .cat[data-a="cat:hot"]{font-size:16px}
   .note{display:none}
-  #start{grid-template-rows:42px auto minmax(0,1fr) auto;gap:5px;padding-top:50px}
+  #start{grid-template-rows:42px auto minmax(0,1fr) auto 34px;gap:5px;padding-top:50px}
   #start .logo{height:40px;max-height:40px}
   #start strong,.start-copy strong{font-size:19px}
   .start-copy small{font-size:12px}
@@ -447,7 +447,7 @@ $('app').addEventListener('click',e=>{const b=e.target.closest('[data-a^="pay:"]
 modal(`<h2>${T('pay')}</h2><p class="mute">${lang==='ar'?'محاكاة — لن يتم خصم أي مبلغ.':lang==='en'?'Simulation — no charge will be made.':'Simülasyon — karttan veya QR hesabından ödeme alınmaz.'}</p><div class="pay-summary">${Object.entries(cart).map(([id,q])=>`<div class="row"><span>${find(id).n} × ${q}</span><b>${price(find(id))*q} ₺</b></div>`).join('')}</div><p>${m}<br><b class="sum">${total()} ₺</b></p><button class="go" data-m="ok">${T('confirm')}</button><button data-m="no">${T('cancel')}</button>`,v=>{if(v==='ok'){acts.pay(m);render()}})},true);
 const start=document.createElement('div');start.id='start';
 const SHOW=['h3','k0','i0','y0','c0','h0','k9','h8'];let slide=0,idle=0,ask=0,cupWait=0;
-start.innerHTML=`<div class="lang-row"><span data-lang="tr" role="button" tabindex="0" aria-label="Türkçe">TR</span><span data-lang="en" role="button" tabindex="0" aria-label="English">EN</span><span data-lang="ar" role="button" tabindex="0" aria-label="العربية">ع</span></div><img class="logo" alt="File Market" src="${$('brand').querySelector('img').src}"><div class="start-copy"><strong data-welcome-title>Yol üstü sıcak mola</strong><small data-welcome-sub>Yemek · Kahve/çay/çorba · Su</small></div><div class="flow">${SHOW.map((id,i)=>`<img alt="" src="${pic(id)}" style="animation-delay:${-i*2}s">`).join('')}</div><span data-welcome-cta role="button" tabindex="0">Sipariş için dokunun</span>`;
+start.innerHTML=`<img class="logo" alt="File Market" src="${$('brand').querySelector('img').src}"><div class="start-copy"><strong data-welcome-title>Yol üstü sıcak mola</strong><small data-welcome-sub>Yemek · Kahve/çay/çorba · Su</small></div><div class="flow">${SHOW.map((id,i)=>`<img alt="" src="${pic(id)}" style="animation-delay:${-i*2}s">`).join('')}</div><span data-welcome-cta role="button" tabindex="0">Sipariş için dokunun</span><div class="lang-row"><span data-lang="tr" role="button" tabindex="0" aria-label="Türkçe">TR</span><span data-lang="en" role="button" tabindex="0" aria-label="English">EN</span><span data-lang="ar" role="button" tabindex="0" aria-label="العربية">ع</span></div>`;
 document.querySelector('.screen').append(start);
 const welcomeText={
 tr:['Yol üstü sıcak mola','Yemek · Kahve/çay/çorba · Su','Sipariş için dokunun'],
