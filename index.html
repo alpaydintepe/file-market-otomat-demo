@@ -175,17 +175,16 @@ button:focus-visible,[role="button"]:focus-visible{outline:4px solid #f6a81c;out
 .screen{position:relative}#app>.row:first-child{position:sticky;top:-10px;z-index:6;background:var(--bg);padding:6px 0;margin-top:0}
 #start{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:space-around;width:100%;border:0;border-radius:0;box-shadow:none;background:linear-gradient(#fff 0 26%,#17703a 26%);color:#fff;padding:20px}#start[hidden]{display:none}
 #start .logo{width:75%;max-width:300px}#start strong{font-size:34px}#start .hero{width:80%;height:36%;object-fit:contain;filter:drop-shadow(0 10px 14px #0007)}
-#start span{background:#f6a81c;color:#1f2a25;border-radius:40px;padding:18px 22px;font-size:23px;font-weight:800;animation:tapme 1.4s ease-in-out infinite}@keyframes tapme{50%{transform:scale(1.07)}}
+#start span{background:#f6a81c;color:#1f2a25;border-radius:40px;padding:18px 22px;font-size:23px;font-weight:800;animation:tapme 1.4s ease-in-out infinite}@keyframes tapme{50%{transform:scale(1.025)}}
 #modal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:#000a}#modal[hidden]{display:none}#modal>div{width:min(90%,380px);background:var(--card);color:var(--ink);border-radius:22px;padding:22px;text-align:center;font-size:20px}#modal button{width:100%;margin-top:10px}#modal .sum{font-size:42px;color:var(--ok)}
 .flow{position:relative;width:calc(100% + 40px);height:38%;overflow:hidden;flex:none}
-.flow img{position:absolute;left:30%;top:14%;width:40%;height:72%;object-fit:contain;margin:0;opacity:0;filter:drop-shadow(0 10px 12px #0007);animation:none!important}
-.flow img:first-of-type{opacity:1}
-.flow img:not(:first-of-type){display:none}
+.flow img{position:absolute;left:30%;top:14%;width:40%;height:72%;object-fit:contain;margin:0;opacity:0;filter:drop-shadow(0 12px 16px #0008);animation:flowx 16s linear infinite both,flows 16s ease-in-out infinite both;will-change:translate,scale,opacity}
 @keyframes flowx{0%{translate:190% 0}50%,100%{translate:-190% 0}}
-@keyframes flows{0%{scale:.3;opacity:0;z-index:1}12.5%{scale:.55;opacity:.85;z-index:2}25%{scale:1.15;opacity:1;z-index:3}37.5%{scale:.55;opacity:.85;z-index:2}50%,100%{scale:.3;opacity:0;z-index:1}}
-.flow{overflow:visible}.flow::before{content:"";position:absolute;inset:-45% -25%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,#fff 0%,#fffffff2 12%,#e8f5eccc 28%,#c4e6d099 46%,#9ad1ac55 66%,#7fc19422 84%,transparent 100%)}#start{overflow:hidden}#start strong,#start span{position:relative;z-index:4}
-#start strong{text-shadow:0 2px 10px #0009}
-#start span{background:#fff;color:#14532d;border-radius:14px;padding:18px 36px;letter-spacing:.5px;box-shadow:0 6px 18px #0004;animation:none!important}
+@keyframes flows{0%,8%{scale:.58;opacity:0;z-index:1}17%{scale:.82;opacity:.72;z-index:2}25%{scale:1.08;opacity:1;z-index:3}33%{scale:.88;opacity:.78;z-index:2}43%,100%{scale:.58;opacity:0;z-index:1}}
+@keyframes spotlight{0%,12%,100%{transform:scale(1.08);opacity:.96}55%{transform:scale(.76);opacity:.22}}
+.flow{overflow:visible}.flow::before{content:"";position:absolute;inset:-45% -25%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,#fff 0%,#fffffff2 12%,#e8f5eccc 28%,#c4e6d099 46%,#9ad1ac55 66%,#7fc19422 84%,transparent 100%);transform:scale(.76);opacity:.28;animation:spotlight 2s cubic-bezier(.4,0,.2,1) infinite}#start{overflow:hidden}#start strong,#start span{position:relative;z-index:4}
+#start strong{color:#14532d;text-shadow:none}
+#start span{background:#fff;color:#14532d;border-radius:14px;padding:18px 36px;letter-spacing:.5px;box-shadow:0 6px 18px #0004;animation:tapme 2.4s ease-in-out infinite}
 #modal button{min-height:52px}#modal>div{max-height:92%;overflow-y:auto}
 .pay-summary{max-height:180px;overflow:auto;text-align:left;border-block:1px solid var(--line);margin:12px 0;padding:4px 8px}
 .pay-summary .row{font-size:15px}
@@ -211,6 +210,12 @@ button:focus-visible,[role="button"]:focus-visible{outline:4px solid #f6a81c;out
   .cartbar{font-size:clamp(22px,2vw,34px)}
   .map{font-size:14px;padding:8px 18px}
   .map div{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .flow img{animation:none!important;display:none}
+  .flow img:first-of-type{display:block;position:relative;left:auto;top:auto;width:min(66%,280px);height:100%;margin:auto;opacity:1;translate:none;scale:1}
+  .flow::before{animation:none;transform:scale(1);opacity:.7}
+  #start span{animation:none}
 }
 @media (max-width:899px), (max-aspect-ratio:1/1){
   .screen{width:100%;min-width:0;height:100vh;height:100dvh}
@@ -243,7 +248,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:4px solid #f6a81c;out
   #start .logo{grid-row:1;width:min(48vw,190px);height:48px;max-height:48px;object-fit:contain}
   .start-copy{grid-row:2;width:100%;max-width:none;padding:0 4px}
   #start strong,.start-copy strong{display:block;font-size:clamp(20px,5.5vw,25px);line-height:1.1;white-space:nowrap}
-  .start-copy small{font-size:clamp(13px,3.6vw,15px);line-height:1.2;margin-top:4px;white-space:nowrap}
+  .start-copy small{font-size:clamp(13px,3.6vw,15px);line-height:1.2;margin-top:4px;white-space:nowrap;color:#315b43}
   #start .lang-row{top:max(8px,env(safe-area-inset-top));right:8px;gap:5px}
   #start .lang-row [data-lang]{min-height:40px;padding:5px 8px;font-size:13px}
   .flow{grid-row:3;width:100%;height:100%;min-height:0;overflow:hidden}
@@ -448,8 +453,8 @@ tr:['Yol üstü sıcak mola','Yemek · Kahve/çay/çorba · Su','Sipariş için 
 en:['A hot meal on the road','Meals · Coffee/tea/soup · Water','Tap to order'],
 ar:['وجبة ساخنة على الطريق','وجبات · قهوة وشاي وحساء · مياه','اضغط للطلب']
 };
-const setWelcomeLanguage=lang=>{
-const code=lang.dataset.lang,[title,sub,cta]=welcomeText[code];lang=code;document.documentElement.dir=code==='ar'?'rtl':'ltr';$('start').querySelector('[data-welcome-title]').textContent=title;$('start').querySelector('[data-welcome-sub]').innerHTML=sub;$('start').querySelector('[data-welcome-cta]').textContent=cta;$('start').querySelector('.start-copy').dir=code==='ar'?'rtl':'ltr';render();
+const setWelcomeLanguage=button=>{
+const code=button.dataset.lang,[title,sub,cta]=welcomeText[code];lang=code;document.documentElement.dir=code==='ar'?'rtl':'ltr';$('start').querySelector('[data-welcome-title]').textContent=title;$('start').querySelector('[data-welcome-sub]').innerHTML=sub;$('start').querySelector('[data-welcome-cta]').textContent=cta;$('start').querySelector('.start-copy').dir=code==='ar'?'rtl':'ltr';render();
 };
 start.addEventListener('click',e=>{
 const lang=e.target.closest('[data-lang]');
