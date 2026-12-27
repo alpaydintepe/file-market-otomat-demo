@@ -184,7 +184,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:4px solid #f6a81c;out
 @keyframes spotlight{0%,12%,100%{transform:scale(1.05);opacity:.72}55%{transform:scale(.91);opacity:.1}}
 .flow{overflow:visible}.flow::before{content:"";position:absolute;inset:8% 12%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,#fff 0%,#ffffffcc 18%,#e8f5ec80 38%,#c4e6d044 54%,transparent 72%);transform:scale(.92);opacity:.12;animation:spotlight 2s cubic-bezier(.4,0,.2,1) infinite}#start{overflow:hidden}#start strong,#start span{position:relative;z-index:4}
 #start strong{color:#14532d;text-shadow:none}
-#start span{background:#fff;color:#14532d;border-radius:14px;padding:18px 36px;letter-spacing:.5px;box-shadow:0 6px 18px #0004;animation:tapme 2.4s ease-in-out infinite}
+#start span{background:#fff;color:#14532d;border-radius:14px;padding:18px 36px;letter-spacing:.5px;box-shadow:0 6px 18px #0004;animation:tapme 2.4s ease-in-out infinite}#start [data-welcome-cta]{cursor:pointer}
 #modal button{min-height:52px}#modal>div{max-height:92%;overflow-y:auto}
 .pay-summary{max-height:180px;overflow:auto;text-align:left;border-block:1px solid var(--line);margin:12px 0;padding:4px 8px}
 .pay-summary .row{font-size:15px}
@@ -445,9 +445,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();if($('
 function notify(t){modal(`<p>${t}</p><button data-m="x">Tamam</button>`)}
 $('app').addEventListener('click',e=>{const b=e.target.closest('[data-a^="pay:"]');if(!b||b.disabled)return;e.stopPropagation();const m=b.dataset.a.slice(4);
 modal(`<h2>${T('pay')}</h2><p class="mute">${lang==='ar'?'محاكاة — لن يتم خصم أي مبلغ.':lang==='en'?'Simulation — no charge will be made.':'Simülasyon — karttan veya QR hesabından ödeme alınmaz.'}</p><div class="pay-summary">${Object.entries(cart).map(([id,q])=>`<div class="row"><span>${find(id).n} × ${q}</span><b>${price(find(id))*q} ₺</b></div>`).join('')}</div><p>${m}<br><b class="sum">${total()} ₺</b></p><button class="go" data-m="ok">${T('confirm')}</button><button data-m="no">${T('cancel')}</button>`,v=>{if(v==='ok'){acts.pay(m);render()}})},true);
-const start=document.createElement('button');start.id='start';
+const start=document.createElement('div');start.id='start';
 const SHOW=['h3','k0','i0','y0','c0','h0','k9','h8'];let slide=0,idle=0,ask=0,cupWait=0;
-start.innerHTML=`<div class="lang-row"><span data-lang="tr" role="button" tabindex="0" aria-label="Türkçe">TR</span><span data-lang="en" role="button" tabindex="0" aria-label="English">EN</span><span data-lang="ar" role="button" tabindex="0" aria-label="العربية">ع</span></div><img class="logo" alt="File Market" src="${$('brand').querySelector('img').src}"><div class="start-copy"><strong data-welcome-title>Yol üstü sıcak mola</strong><small data-welcome-sub>Yemek · Kahve/çay/çorba · Su</small></div><div class="flow">${SHOW.map((id,i)=>`<img alt="" src="${pic(id)}" style="animation-delay:${-i*2}s">`).join('')}</div><span data-welcome-cta>Sipariş için dokunun</span>`;
+start.innerHTML=`<div class="lang-row"><span data-lang="tr" role="button" tabindex="0" aria-label="Türkçe">TR</span><span data-lang="en" role="button" tabindex="0" aria-label="English">EN</span><span data-lang="ar" role="button" tabindex="0" aria-label="العربية">ع</span></div><img class="logo" alt="File Market" src="${$('brand').querySelector('img').src}"><div class="start-copy"><strong data-welcome-title>Yol üstü sıcak mola</strong><small data-welcome-sub>Yemek · Kahve/çay/çorba · Su</small></div><div class="flow">${SHOW.map((id,i)=>`<img alt="" src="${pic(id)}" style="animation-delay:${-i*2}s">`).join('')}</div><span data-welcome-cta role="button" tabindex="0">Sipariş için dokunun</span>`;
 document.querySelector('.screen').append(start);
 const welcomeText={
 tr:['Yol üstü sıcak mola','Yemek · Kahve/çay/çorba · Su','Sipariş için dokunun'],
@@ -457,12 +457,18 @@ ar:['وجبة ساخنة على الطريق','وجبات · قهوة وشاي �
 const setWelcomeLanguage=button=>{
 const code=button.dataset.lang,[title,sub,cta]=welcomeText[code];lang=code;document.documentElement.dir=code==='ar'?'rtl':'ltr';$('start').querySelector('[data-welcome-title]').textContent=title;$('start').querySelector('[data-welcome-sub]').innerHTML=sub;$('start').querySelector('[data-welcome-cta]').textContent=cta;$('start').querySelector('.start-copy').dir=code==='ar'?'rtl':'ltr';render();
 };
+const openMenu=()=>{start.hidden=true;idle=0;view='home';render()};
 start.addEventListener('click',e=>{
 const lang=e.target.closest('[data-lang]');
-if(lang){e.stopPropagation();setWelcomeLanguage(lang);return}
-start.hidden=true;idle=0;view='home';render()
+if(lang){setWelcomeLanguage(lang);return}
+if(e.target.closest('[data-welcome-cta]'))openMenu()
 });
-start.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-lang]')){e.preventDefault();e.stopPropagation();setWelcomeLanguage(e.target)}});
+start.addEventListener('keydown',e=>{
+if(e.key!=='Enter'&&e.key!==' ')return;
+const lang=e.target.closest('[data-lang]');
+if(lang){e.preventDefault();setWelcomeLanguage(lang);return}
+if(e.target.closest('[data-welcome-cta]')){e.preventDefault();openMenu()}
+});
 function reset(){cart={};view='home';pin='';if(order&&order.done)order=null;closeModal();['warn','info'].forEach(i=>{if($(i))$(i).hidden=true});ask=0;render();start.hidden=false}
 function cancelWater(){const o=order;if(!o)return;const from=Math.floor(o.waterT/6),ids=o.waters.slice(from);if(!ids.length)return;
 ids.forEach(i=>find(i).q++);const back=ids.reduce((s,i)=>s+price(find(i)),0);o.waters.length=from;o.water=from;o.waterT=from*6;log(`Su iptal, sipariş ${o.no}: ${back} ₺ iade`);notify(`Bardak onayı gelmediği için iptal edildi. ${back} ₺ iade edilecek (simülasyon). Sipariş no: ${o.no}`)}
