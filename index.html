@@ -178,11 +178,11 @@ button:focus-visible,[role="button"]:focus-visible{outline:4px solid #f6a81c;out
 #start span{background:#f6a81c;color:#1f2a25;border-radius:40px;padding:18px 22px;font-size:23px;font-weight:800;animation:tapme 1.4s ease-in-out infinite}@keyframes tapme{50%{transform:scale(1.025)}}
 #modal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:#000a}#modal[hidden]{display:none}#modal>div{width:min(90%,380px);background:var(--card);color:var(--ink);border-radius:22px;padding:22px;text-align:center;font-size:20px}#modal button{width:100%;margin-top:10px}#modal .sum{font-size:42px;color:var(--ok)}
 .flow{position:relative;width:calc(100% + 40px);height:38%;overflow:hidden;flex:none}
-.flow img{position:absolute;left:30%;top:14%;width:40%;height:72%;object-fit:contain;margin:0;opacity:0;filter:drop-shadow(0 12px 16px #0008);animation:flowx 16s linear infinite both,flows 16s ease-in-out infinite both;will-change:translate,scale,opacity}
-@keyframes flowx{0%{translate:190% 0}50%,100%{translate:-190% 0}}
-@keyframes flows{0%,17%{scale:.58;opacity:0;z-index:1}19%{scale:.68;opacity:.42;z-index:2}22%{scale:.9;opacity:.84;z-index:2}25%{scale:1.08;opacity:1;z-index:3}28%{scale:.9;opacity:.84;z-index:2}31%{scale:.68;opacity:.42;z-index:2}33%,100%{scale:.58;opacity:0;z-index:1}}
-@keyframes spotlight{0%,12%,100%{transform:scale(1.16);opacity:1}55%{transform:scale(.72);opacity:.08}}
-.flow{overflow:visible}.flow::before{content:"";position:absolute;inset:-45% -25%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,#fff 0%,#fffffff2 12%,#e8f5eccc 28%,#c4e6d099 46%,#9ad1ac55 66%,#7fc19422 84%,transparent 100%);transform:scale(.76);opacity:.28;animation:spotlight 2s cubic-bezier(.4,0,.2,1) infinite}#start{overflow:hidden}#start strong,#start span{position:relative;z-index:4}
+.flow img{position:absolute;left:30%;top:14%;width:40%;height:72%;object-fit:contain;margin:0;opacity:0;filter:drop-shadow(0 10px 12px #0005);animation:flowx 16s linear infinite both,flows 16s ease-in-out infinite both;will-change:translate,scale,opacity}
+@keyframes flowx{0%{translate:210% 0;animation-timing-function:cubic-bezier(.22,.7,.25,1)}25%{translate:0 0;animation-timing-function:cubic-bezier(.7,0,.78,.3)}50%{translate:-210% 0}100%{translate:-210% 0}}
+@keyframes flows{0%,18%{scale:.94;opacity:0;z-index:1}21%{scale:.97;opacity:.55;z-index:2}25%{scale:1.015;opacity:1;z-index:3}29%{scale:.98;opacity:.62;z-index:2}32%,100%{scale:.94;opacity:0;z-index:1}}
+@keyframes spotlight{0%,12%,100%{transform:scale(1.05);opacity:.72}55%{transform:scale(.91);opacity:.1}}
+.flow{overflow:visible}.flow::before{content:"";position:absolute;inset:8% 12%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,#fff 0%,#ffffffcc 18%,#e8f5ec80 38%,#c4e6d044 54%,transparent 72%);transform:scale(.92);opacity:.12;animation:spotlight 2s cubic-bezier(.4,0,.2,1) infinite}#start{overflow:hidden}#start strong,#start span{position:relative;z-index:4}
 #start strong{color:#14532d;text-shadow:none}
 #start span{background:#fff;color:#14532d;border-radius:14px;padding:18px 36px;letter-spacing:.5px;box-shadow:0 6px 18px #0004;animation:tapme 2.4s ease-in-out infinite}
 #modal button{min-height:52px}#modal>div{max-height:92%;overflow-y:auto}
@@ -214,7 +214,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:4px solid #f6a81c;out
 @media(prefers-reduced-motion:reduce){
   .flow img{animation:none!important;display:none}
   .flow img:first-of-type{display:block;position:relative;left:auto;top:auto;width:min(66%,280px);height:100%;margin:auto;opacity:1;translate:none;scale:1}
-  .flow::before{animation:none;transform:scale(1);opacity:.7}
+  .flow::before{animation:none;transform:scale(.92);opacity:.42}
   #start span{animation:none}
 }
 @media (max-width:899px), (max-aspect-ratio:1/1){
