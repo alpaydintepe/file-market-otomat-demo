@@ -2,6 +2,9 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>File Market Otomat</title>
+<meta name="theme-color" content="#17703a">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
 <meta name="claude:search" content="Sıcak yemek ve paketli ürün otomatı için dokunmatik kiosk prototipi. Sipariş, ödeme ve hazırlık takibi simülasyonu ile şifreli servis paneli içerir. Vending machine UI.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
 <style>
@@ -491,4 +494,6 @@ modal('<h2>Makine kontrol ediliyor…</h2><p>Sensör kayıtları inceleniyor.</p
 setTimeout(()=>{if(v==='Paket düşmedi'&&o.fail){const t=refund(o,v);notify(t?`Hata doğrulandı. ${t} ₺ kartınıza iade edilecek (simülasyon).`:'Bu paket için iade zaten başlatıldı.');return}
 log(`Destek kaydı ${no}: ${v}`);modal(`<h2>Kaydınız merkeze iletildi</h2><p>Kayıt no: <b>${no}</b><br>Bu numaranın fotoğrafını çekin. Merkez kayıtları inceleyip sonucu belirler.</p><button class="go" data-m="call">📞 Destek merkeziyle konuş</button><button data-m="x">Kapat</button>`,w=>{if(w==='call'){log('Sesli destek araması, sipariş '+no);notify('Destek merkezi aranıyor… Makinenin mikrofon ve hoparlöründen konuşacaksınız (simülasyon).')}})},2000)})}
 setInterval(()=>{const o=order;if(o&&o.fail&&o.snackT>=5&&!o.refunded){const t=refund(o,'düşüş sensörü');notify(`Paketiniz düşmedi. ${t} ₺ otomatik olarak iade edilecek (simülasyon). Sipariş no: ${o.no}`)}},1000);
+</script><script>
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 </script></body></html>
